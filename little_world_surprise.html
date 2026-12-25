@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f4">
+<title>A Little World Made Just for You</title>
+<style>
+:root{--pink:#f7b8ca;--rose:#d96b8c;--ink:#563b49;--cream:#fffaf7;--lilac:#e9ddff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#fff5f6,#fff0e9 55%,#f4edff);background-size:42px 42px,auto;overflow-x:hidden}
+main{width:min(720px,92vw);margin:0 auto;padding:48px 0 64px;text-align:center}
+.eyebrow{font:600 11px/1.4 system-ui;letter-spacing:3px;text-transform:uppercase;color:#b66c83}
+h1{font-size:clamp(36px,8vw,62px);line-height:1.04;margin:14px 0;color:#9d526d;font-weight:normal}
+.subtitle{font-size:17px;line-height:1.6;max-width:480px;margin:0 auto 28px}
+.card{background:#ffffffc9;border:1px solid #f4d8e1;border-radius:25px;padding:26px 20px;box-shadow:0 14px 40px #b9798b17;backdrop-filter:blur(8px)}
+button{border:0;border-radius:999px;padding:13px 20px;background:#d97896;color:white;font:600 14px system-ui;cursor:pointer;box-shadow:0 5px 14px #d9789633;transition:transform .2s}
+button:hover{transform:translateY(-2px)}
+button.secondary{background:#f8e5eb;color:#94546b;box-shadow:none}
+.hidden{display:none!important}
+.flowers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto 0;max-width:490px}
+.flower{background:#fff7fa;border:1px solid #f3d7e1;border-radius:18px;padding:18px 8px;min-height:115px;color:#9c5a71;box-shadow:none}
+.flower span{display:block;font-size:34px;margin-bottom:8px}
+.flower small{font:12px system-ui}
+.note{margin-top:18px;padding:22px;border-radius:18px;background:#fff8fb;border:1px dashed #e8afc0;font-size:18px;line-height:1.65;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.footer{margin-top:28px;font:12px system-ui;color:#a77b89}
+.sparkle{font-size:22px;letter-spacing:10px;margin:20px 0;color:#d18ba1}
+@media(max-width:440px){.flowers{gap:8px}.flower{padding:14px 4px}.flower small{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">a tiny surprise, made with care</div>
+  <h1>A Little World<br>Made Just for You</h1>
+  <p class="subtitle">Because an ordinary day deserves a little bit of magic. Take your time, explore, and open whatever makes you curious. ♡</p>
+
+  <section class="card" id="welcome">
+    <div class="sparkle">✦ ♡ ✦</div>
+    <p style="font-size:20px;line-height:1.55;margin:0 auto 22px;max-width:430px">This little corner of the internet has one purpose:<br><strong>to remind you how lovely you are.</strong></p>
+    <button onclick="document.getElementById('welcome').classList.add('hidden');document.getElementById('garden').classList.remove('hidden')">Come on in ♡</button>
+  </section>
+
+  <section id="garden" class="hidden">
+    <h2 style="font-weight:normal;font-size:27px">Pick a little flower 🌷</h2>
+    <p class="subtitle" style="font-size:15px">Each one has a tiny note waiting for you.</p>
+    <div class="flowers">
+      <button class="flower" onclick="showNote(0)"><span>🌸</span><small>A reminder</small></button>
+      <button class="flower" onclick="showNote(1)"><span>🌷</span><small>A compliment</small></button>
+      <button class="flower" onclick="showNote(2)"><span>🌼</span><small>A little thought</small></button>
+      <button class="flower" onclick="showNote(3)"><span>🪻</span><small>A wish</small></button>
+      <button class="flower" onclick="showNote(4)"><span>🌹</span><small>A thank-you</small></button>
+      <button class="flower" onclick="showNote(5)"><span>💐</span><small>The last one</small></button>
+    </div>
+    <div id="note" class="note hidden" aria-live="polite"></div>
+    <div style="margin-top:22px"><button class="secondary" onclick="showLetter()">Open your little letter ✉️</button></div>
+  </section>
+
+  <section id="letter" class="card hidden" style="margin-top:20px;text-align:left">
+    <div style="text-align:center;font-size:28px">♡</div>
+    <h2 style="text-align:center;font-weight:normal">A little letter for you</h2>
+    <p>Hey youuuu,</p>
+    <p>I didn't need a special occasion to make this. I just wanted to give you a small reminder that you make ordinary days feel a little more special.</p>
+    <p>I hope you never forget that you deserve kindness, softness, laughter, and all the lovely little things life has to offer. Keep being your wonderfully unique self.</p>
+    <p>And whenever you come across this page again, consider it a tiny reminder that someone is cheering for you.</p>
+    <p style="text-align:right;margin-top:26px">Made just for you, with lots of care. ♡</p>
+    <div style="text-align:center"><button class="secondary" onclick="document.getElementById('letter').classList.add('hidden');document.getElementById('garden').classList.remove('hidden')">Back to the flowers</button></div>
+  </section>
+  <div class="footer">No occasion. No reason. Just because you're you. ♡</div>
+</main>
+<script>
+const messages = [
+  "A tiny reminder: you don't have to do anything extraordinary to be appreciated. You are already worthy of good things, exactly as you are. ♡",
+  "You have this lovely way of making little moments memorable. I hope you know that's a special thing.",
+  "If today is just an ordinary day, I hope this little corner made it feel a bit less ordinary. Sending you a pocketful of sunshine. ☀️",
+  "I hope life surprises you with kind people, peaceful moments, exciting opportunities, and reasons to laugh until your cheeks hurt.",
+  "Thank you for being you. For the little things you might not even notice, and for the happiness you bring just by being around.",
+  "One final flower, with one final reminder: you are appreciated more than this tiny webpage could ever fit. Keep this little garden whenever you need a smile. 💗"
+];
+function showNote(i){const n=document.getElementById('note');n.textContent=messages[i];n.classList.remove('hidden');}
+function showLetter(){document.getElementById('garden').classList.add('hidden');document.getElementById('letter').classList.remove('hidden');}
+</script>
+</body>
+</html>
